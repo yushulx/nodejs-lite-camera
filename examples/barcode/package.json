@@ -10,8 +10,8 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "barcode4nodejs": "^10.0.6",
-    "dynamsoft-capture-vision-for-node": "^2.6.1002",
+    "dynamsoft-capture-vision-for-node": "3.2.5002",
+    "dynamsoft-capture-vision-for-node-model": "3.2.5001",
     "litecam": "^1.0.0"
   }
 }

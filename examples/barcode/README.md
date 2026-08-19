@@ -1,5 +1,5 @@
 # Node.js Multi-Barcode Scanner
-This is a simple barcode scanner implemented with [lite-camera](https://www.npmjs.com/package/litecam) and [barcode4nodejs](https://www.npmjs.com/package/barcode4nodejs).
+This is a simple barcode scanner implemented with [lite-camera](https://www.npmjs.com/package/litecam) and [dynamsoft-capture-vision-for-node](https://www.npmjs.com/package/dynamsoft-capture-vision-for-node).
 
 https://github.com/user-attachments/assets/2364dae9-05e2-47be-bebd-59ca69e9a919
 
@@ -8,14 +8,14 @@ https://github.com/user-attachments/assets/2364dae9-05e2-47be-bebd-59ca69e9a919
 - Obtain a [30-day free trial license](https://www.dynamsoft.com/customer/license/trialLicense/?product=dcv&package=cross-platform) for Dynamsoft Barcode Reader. Update the following code in `app.js`:
     
     ```js
-    dbr.initLicense("LICENSE-KEY");
+    LicenseManager.initLicense("LICENSE-KEY");
     ```
     
 
 ## Installation
 
 ```bash
-npm install barcode4nodejs litecam
+npm install dynamsoft-capture-vision-for-node dynamsoft-capture-vision-for-node-model litecam
 ```
 
 ## Usage

@@ -1,5 +1,5 @@
-const dbr = require('barcode4nodejs');
-dbr.initLicense("LICENSE-LEY");
+const { LicenseManager, CaptureVisionRouter, EnumPresetTemplate, EnumImagePixelFormat } = require('dynamsoft-capture-vision-for-node');
+LicenseManager.initLicense("DLS2eyJoYW5kc2hha2VDb2RlIjoiMjAwMDAxLTE2NDk4Mjk3OTI2MzUiLCJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSIsInNlc3Npb25QYXNzd29yZCI6IndTcGR6Vm05WDJrcEQ5YUoifQ==");
 
 const litecam = require('litecam');
 const nodecamera = new litecam.NodeCam();
@@ -7,14 +7,21 @@ console.log(litecam.getDeviceList());
 
 var isWorking = false;
 
-let results = null;
+var results = null;
 
 async function decode(buffer, width, height) {
     if (isWorking) {
         return;
     }
     isWorking = true;
-    results = await dbr.decodeBufferAsync(buffer, width, height, width * 3, dbr.formats.ALL, "");
+    let imageData = {};
+    imageData.bytes = buffer;
+    imageData.width = width;
+    imageData.height = height;
+    imageData.stride = width * 3;
+    imageData.format = EnumImagePixelFormat.IPF_RGB_888;
+    results = await CaptureVisionRouter.captureAsync(imageData, EnumPresetTemplate.PT_READ_BARCODES);
+
     isWorking = false;
 }
 
@@ -24,19 +31,16 @@ function show() {
         let frame = nodecamera.captureFrame();
         if (frame) {
             nodecamera.showFrame(frame['width'], frame['height'], frame['data']);
-
             decode(frame['data'], frame['width'], frame['height']);
 
             if (results) {
-                for (let i = 0; i < results.length; i++) {
-                    result = results[i];
-
-                    let contour_points = [[result['x1'], result['y1']], [result['x2'], result['y2']], [result['x3'], result['y3']], [result['x4'], result['y4']]];
+                for (let item of results.barcodeResultItems) {
+                    let points = item.location.points;
+                    let contour_points = [[points[0].x, points[0].y], [points[1].x, points[1].y], [points[2].x, points[2].y], [points[3].x, points[3].y]];
                     nodecamera.drawContour(contour_points)
 
-                    nodecamera.drawText(result['value'], result['x1'], result['y1'], 24, [255, 0, 0])
+                    nodecamera.drawText(item.text, points[0].x, points[0].y, 24, [255, 0, 0])
                 }
-
             }
 
         }
@@ -45,6 +49,9 @@ function show() {
     }
     else {
         nodecamera.release();
+        (async () => {
+            await CaptureVisionRouter.terminateIdleWorkers();
+        })();
     }
 }
 
