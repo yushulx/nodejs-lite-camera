@@ -11,7 +11,7 @@
             ],
             "include_dirs": [
                 "./",
-                "<!(node -e \"try { require.resolve('node-addon-api'); console.log(require('node-addon-api').include); } catch (e) { console.log(require('child_process').execSync('npm root -g').toString().trim() + '/node-addon-api'); }\")",
+                "<!(node -e \"try { require.resolve('node-addon-api'); console.log(String(require('node-addon-api').include).split(String.fromCharCode(34)).join('')); } catch (e) { console.log(require('child_process').execSync('npm root -g').toString().trim() + '/node-addon-api'); }\")",
                 "<!(node -e \"require('child_process').execSync('node -p process.execPath').toString().trim() + '/../../include/node'\")"
             ],
             "conditions": [
